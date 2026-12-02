@@ -1,5 +1,5 @@
 /* Mi Platica: guarda la app para que abra rápido y sin internet. Los datos siempre vienen de Google Sheets. */
-const CACHE = 'mi-platica-v1';
+const CACHE = 'mi-platica-v2';
 const ARCHIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
