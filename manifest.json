@@ -17,6 +17,6 @@
   ],
   "shortcuts": [
     { "name": "Registrar", "short_name": "Registrar", "url": "./?v=registrar", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Registrar con voz", "short_name": "Voz", "url": "./?v=voz", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    { "name": "Hablar con el coach", "short_name": "Coach", "url": "./?v=coach", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

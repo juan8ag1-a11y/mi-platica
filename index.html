@@ -253,6 +253,49 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 #sync.off i{background:var(--bad);animation:none}
 .iconbtn.girando .i{animation:sp .9s linear infinite}
 
+/* coach: chat + propuestas de movimientos */
+#v-coach{padding-bottom:96px}
+.chat{display:flex;flex-direction:column;gap:10px;padding:4px 0 8px}
+.msg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.yo{align-self:flex-end;background:var(--chipOn);color:var(--chipOnInk);border-bottom-right-radius:6px}
+.msg.coach{align-self:flex-start;background:var(--glass);box-shadow:var(--hl),var(--sh1);border-bottom-left-radius:6px}
+.msg.coach.full{max-width:100%;width:100%;padding:14px 16px}
+.msg.err{background:var(--warnBg);color:var(--warn);box-shadow:none}
+.msg.err .btn{margin-top:10px;min-height:40px;font-size:14px}
+.msg.nuevo{animation:sube .45s var(--ease) both}
+.pensando{display:flex;gap:5px;padding:15px 16px}
+.pensando i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:pl 1.1s infinite}
+.pensando i:nth-child(2){animation-delay:.18s} .pensando i:nth-child(3){animation-delay:.36s}
+.props{margin-top:12px;white-space:normal}
+.prop{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);transition:opacity .2s}
+.prop.off{opacity:.45}
+.prop .tx{flex:1;min-width:0}
+.prop .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prop .t2{color:var(--muted);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
+.prop .nota{color:var(--muted);font-size:12px;margin-top:3px;font-style:italic}
+.prop .falta{color:var(--warn);font-size:12.5px;font-weight:600;margin-top:3px}
+.prop .ic{width:34px;height:34px;border-radius:11px;background:var(--chip);color:var(--ink2);display:grid;place-items:center;flex:none}
+.prop .ic.cta{background:var(--ctaBg);color:var(--cta)} .prop .ic.tc{background:var(--tcBg);color:var(--tc)}
+.prop .am{font-weight:600;white-space:nowrap;text-align:right}
+.prop .am small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+.chk{width:26px;height:26px;flex:none;border-radius:8px;border:1.5px solid var(--line2);background:var(--solid);color:transparent;display:grid;place-items:center;cursor:pointer;padding:0;position:relative}
+.chk::after{content:"";position:absolute;inset:-9px}
+.chk.on{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
+.chk:disabled{cursor:not-allowed;opacity:.5}
+.chk .i{width:16px;height:16px;stroke-width:2.4}
+.lote{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.lote .btn{min-height:46px;font-size:14.5px}
+.lote-ok{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ok)}
+.lote-ok.gris{color:var(--muted)}
+.coach-vacio{padding:6px 0 10px}
+.coach-vacio p{color:var(--ink2);margin:0 0 14px;line-height:1.5}
+.coach-vacio .chips button{text-align:left;font-weight:500;line-height:1.35}
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));width:min(calc(100% - 24px),520px);display:flex;gap:8px;align-items:flex-end;background:var(--glassHi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--hl),var(--sh2);border-radius:22px;padding:6px 6px 6px 16px;z-index:19}
+.composer textarea{border:0;background:transparent;resize:none;padding:10px 0;min-height:44px;max-height:132px;box-shadow:none!important;line-height:1.4}
+.composer .btn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:15px;flex:none}
+.composer .btn .i{width:20px;height:20px;stroke-width:2.2}
+body:has(#v-coach.on) #toast{bottom:calc(158px + env(safe-area-inset-bottom))}
+
 /* entrada del hero y las tarjetas: solo la primera vez que se pinta Inicio */
 #inicio.entra .duo{animation:heroIn .9s var(--ease) both}
 #inicio.entra .duo .k{animation:sube .8s var(--ease) both;animation-delay:.12s}
@@ -276,7 +319,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".6"/><circle cx="3.5" cy="12" r=".6"/><circle cx="3.5" cy="18" r=".6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20.5h18"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol><symbol id="i-pm" viewBox="0 0 24 24"><path d="M12 4v8M8 8h8M8 19h8"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9.5 9.5-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 9.5v11"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".6"/><circle cx="3.5" cy="12" r=".6"/><circle cx="3.5" cy="18" r=".6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20.5h18"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol><symbol id="i-pm" viewBox="0 0 24 24"><path d="M12 4v8M8 8h8M8 19h8"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9.5 9.5-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 9.5v11"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5h15a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol></svg>
 <div id="acceso"><div class="box">
   <img class="logo" src="icon-192.png" alt="">
   <h1>Mi Platica</h1>
@@ -354,6 +397,19 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   <header><div><h1>Movimientos</h1><div class="sub">Toca uno para editarlo o borrarlo</div></div></header>
   <div class="filt" id="filt"><button data-f="" class="on">Todos</button><button data-f="cta"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg>Cuentas</button><button data-f="tc"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg>Tarjetas</button></div>
   <div class="card" id="movsList"></div>
+</section>
+
+<!-- ============================== COACH -->
+<section id="v-coach" class="view">
+  <header>
+    <div><h1>Coach</h1><div class="sub">Cuéntame tu día y armo los movimientos</div></div>
+    <button class="iconbtn" onclick="borrarChat()" aria-label="Borrar conversación"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
+  </header>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="composer" id="cform" onsubmit="event.preventDefault();enviarCoach($('cq').value)">
+    <textarea id="cq" rows="1" aria-label="Escríbele o díctale al coach" placeholder="Cuéntame tu día…"></textarea>
+    <button class="btn" type="submit" id="cbtn" aria-label="Enviar"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
+  </form>
 </section>
 
 <!-- ============================== MÁS -->
@@ -440,7 +496,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   <button data-v="inicio" class="on" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Inicio</button>
   <button data-v="movs"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Movs</button>
   <button data-v="registrar" class="fab" aria-label="Registrar movimiento"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
-  <button data-v="voz"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Voz</button>
+  <button data-v="coach"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Coach</button>
   <button data-v="mas"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg>Más</button>
 </nav>
 
@@ -488,6 +544,7 @@ function ir(v){
   document.querySelectorAll('nav button').forEach(function(b){var on=b.dataset.v===v;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='mas')cerrarSub();
   window.scrollTo(0,0);
+  if(v==='coach'){pintarCoach();bajar(true)}
 }
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){if(b.dataset.v==='registrar'&&!editando){limpiar();ir('registrar');enfocarMonto();return}ir(b.dataset.v)}});
 function enfocarMonto(){setTimeout(function(){try{$('monto').focus()}catch(e){}},220)}
@@ -567,7 +624,7 @@ function leerCache(){try{return JSON.parse(localStorage.getItem('mp_data')||'nul
 function pedirAcceso(mala){$('accesoTxt').textContent=mala?'Esa clave no funcionó. Revísala y vuelve a escribirla.':'Escribe tu clave de acceso. Solo te la pide una vez en este celular.';$('acceso').classList.add('on');cargando(false)}
 function entrar(){var k=$('accesoClave').value.trim();if(!k)return;try{localStorage.setItem('mp_key',k)}catch(e){}$('acceso').classList.remove('on');cargando(true);
   api('getData').then(function(d){cargando(false);D=d;pintar();guardarCache(d);toast('¡Listo! Bienvenido a Mi Platica')},function(e){cargando(false);if(e.message!=='CLAVE')toast(e.message,true)})}
-function pintar(){pintarInicio();pintarMovs();prepararForm();$('iaEstado').textContent=D.config.ia?'Activada ✓':'Sin configurar · funciona con frases simples'}
+function pintar(){pintarInicio();pintarMovs();prepararForm();pintarCoach();$('iaEstado').textContent=D.config.ia?'Activada ✓':'Sin configurar · funciona con frases simples'}
 
 /* ---------------- INICIO */
 function pintarInicio(){
@@ -579,7 +636,7 @@ function pintarInicio(){
   h+='<div class="duo">'+
      '<div class="k cta"><div class="lbl">Tienes</div><div class="v">'+fmt(r.saldo)+'</div><div class="s">En tus cuentas de ahorro</div></div>'+
      '<div class="k tc"><div class="lbl">Debes</div><div class="v">'+fmt(r.deudaTC)+'</div><div class="s">En tarjetas de crédito</div></div></div>';
-  h+='<div class="actions"><button class="btn" onclick="limpiar();ir(\'registrar\');enfocarMonto()">'+ico('plus')+'Registrar</button><button class="btn sec" onclick="limpiar();ir(\'voz\')">'+ico('mic')+'Voz</button></div>';
+  h+='<div class="actions"><button class="btn" onclick="limpiar();ir(\'registrar\');enfocarMonto()">'+ico('plus')+'Registrar</button><button class="btn sec" onclick="ir(\'coach\')">'+ico('chat')+'Coach</button></div>';
   if(r.alertas.length){h+='<div class="card"><h2>Alertas</h2>';r.alertas.slice(0,5).forEach(function(a){h+='<div class="alert l'+a.nivel+'">'+ico(a.nivel===2?'alert':'clock')+'<span>'+esc(a.texto)+'</span></div>'});h+='</div>'}
   // ===== zona cuentas
   h+='<div class="zone cta"><div class="zi">'+ico('bank')+'</div><div><b>Cuentas de ahorro</b><small>Plata tuya · lo que entra, sale y te queda</small></div></div>';
@@ -927,7 +984,147 @@ function probarClave(){
     toast(r&&r.ok?'Gemini funciona ✓ Entendió: '+fmt(r.datos.monto)+' · '+(r.datos.categoria||'sin categoría'):'Gemini no respondió ('+(r&&r.motivo)+'). Revisa la clave.',!(r&&r.ok))});
 }
 
-(function(){var c=leerCache();if(c&&claveGuardada()){D=c;pintar()}estadoSync();cargar(false);var v=new URLSearchParams(location.search).get('v');if(v==='registrar'||v==='voz'){limpiar();ir(v);if(v==='registrar')enfocarMonto()}})();
+/* ---------------- COACH: cuentas tu día, propone los movimientos, confirmas y se registran */
+var CHAT=[],COACH_OCUPADO=false;
+try{CHAT=JSON.parse(localStorage.getItem('mp_chat')||'[]')}catch(e){CHAT=[]}
+function guardarChat(){try{localStorage.setItem('mp_chat',JSON.stringify(CHAT.slice(-30)))}catch(e){}}
+/* Lleva al último mensaje: si es largo, muestra su comienzo para leerlo de arriba hacia abajo. */
+function bajar(ya){setTimeout(function(){
+  var r=matchMedia('(prefers-reduced-motion: reduce)').matches,u=$('chat').lastElementChild,fin=document.body.scrollHeight;
+  var top=u?Math.min(fin,u.getBoundingClientRect().top+window.scrollY-90):fin;
+  window.scrollTo({top:top,behavior:ya||r?'auto':'smooth'})},30)}
+function esTC(x){return x.clase==='gasto'&&x.medioTipo==='tarjeta'}
+/* Lo que le falta a un movimiento para poder guardarse (mismas reglas que guardar()). */
+function falta(x){
+  if(!(x.monto>0))return 'el monto';
+  if(!x.medio)return x.clase==='gasto'?'con qué pagaste':'la cuenta';
+  if(x.clase==='pago'&&!x.destino)return 'la tarjeta que pagaste';
+  if(x.clase==='transfer'&&!x.destino)return 'la cuenta destino';
+  if(x.clase==='transfer'&&x.medio===x.destino)return 'una cuenta destino distinta';
+  if(x.clase==='gasto'&&!x.categoria&&!(esTC(x)&&x.tipoTC!=='Compra'))return 'la categoría';
+  return '';
+}
+/* "la Nu", "mi cuenta Personal", "con la Clásica" → "Nu", "Personal", "Clásica" para que buscar() encuentre el nombre exacto. */
+function limpiarNombre(s){return String(s||'').replace(/^\s*(con|desde|a|en|de)?\s*(la|el|mi|mis)?\s*(tarjeta|cuenta)?\s*(de|del)?\s+/i,'').trim()||String(s||'')}
+function normMov(x){
+  x=Object.assign({},x,{medio:limpiarNombre(x.medio),destino:limpiarNombre(x.destino)});
+  var o=normalizar(x);
+  if(['Compra','Avance','Devolución','Ajuste'].indexOf(x.tipoTC)>=0)o.tipoTC=x.tipoTC;
+  if(o.tipoTC==='Ajuste'||o.tipoTC==='Devolución')o.cuotas=1;
+  o.cuotas=Math.max(1,Math.min(72,Math.round(o.cuotas)||1));
+  o.monto=Math.round(Math.abs(o.monto));o.nota=String(x.nota||'');o.duda=!!x.duda;
+  if(o.clase==='pago'||o.clase==='transfer')o.categoria='';
+  return o;
+}
+function movTxt(x){
+  var s=esTC(x)?(x.tipoTC==='Compra'?'Compra':x.tipoTC)+' · '+x.medio+(x.cuotas>1?' · '+x.cuotas+' cuotas':'')
+    :x.clase==='pago'?'Pago TC · '+(x.medio||'¿cuenta?')+' → '+(x.destino||'¿tarjeta?')
+    :x.clase==='transfer'?'Transferencia · '+(x.medio||'¿cuenta?')+' → '+(x.destino||'¿cuenta?')
+    :(x.clase==='ingreso'?'Ingreso':'Gasto')+(x.medio?' · '+x.medio:'');
+  return s+(x.categoria?' · '+x.categoria:'');
+}
+function propHtml(m,i,x,k){
+  var f=falta(x),on=m.sel[k]&&!f,abierto=m.estado==='propuesto',z=esTC(x)||x.clase==='pago'?'tc':'cta';
+  var ic=esTC(x)?(ICON[x.tipoTC]||'card'):x.clase==='pago'?'card':x.clase==='ingreso'?'up':x.clase==='transfer'?'swap':'down';
+  return '<div class="prop'+(on||!abierto?'':' off')+'">'+
+    (abierto?'<button type="button" class="chk'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" aria-label="Incluir '+esc(x.desc)+'" data-acc="chk" data-i="'+i+'" data-k="'+k+'"'+(f?' disabled':'')+'>'+ico('check')+'</button>':'')+
+    '<div class="ic '+z+'" aria-hidden="true">'+ico(ic)+'</div><div class="tx"><div class="t1">'+esc(x.desc||'Movimiento')+'</div><div class="t2">'+esc(movTxt(x))+'</div>'+
+    (f?'<div class="falta">Falta '+f+'. Dímelo en el chat.</div>':x.nota?'<div class="nota">'+esc(x.nota)+'</div>':'')+'</div>'+
+    '<div class="am'+(x.clase==='ingreso'?' pos':'')+'">'+(x.clase==='ingreso'?'+':'')+fmt(x.monto)+'<small>'+fechaTxt(x.fecha)+'</small></div></div>';
+}
+function msgHtml(m,i){
+  var nuevo=m.t&&Date.now()-m.t<1500?' nuevo':'';
+  if(m.rol==='yo')return '<div class="msg yo'+nuevo+'">'+esc(m.texto)+'</div>';
+  var h='<div class="msg coach'+(m.movs?' full':'')+(m.error?' err':'')+nuevo+'">'+esc(m.texto);
+  if(m.error&&m.reintento&&i===CHAT.length-1)h+='<button class="btn sec full" data-acc="retry" data-i="'+i+'">'+ico('refresh')+'Intentar de nuevo</button>';
+  if(m.movs){
+    h+='<div class="props">'+m.movs.map(function(x,k){return propHtml(m,i,x,k)}).join('')+'</div>';
+    var n=m.movs.filter(function(x,k){return m.sel[k]&&!falta(x)}).length;
+    if(m.estado==='propuesto')h+='<div class="lote"><button class="btn" data-acc="reg" data-i="'+i+'"'+(n?'':' disabled')+'>'+(n?'Registrar '+n+' movimiento'+(n>1?'s':''):'Nada para registrar')+'</button><button class="btn sec" data-acc="desc" data-i="'+i+'">Descartar</button></div>';
+    else if(m.estado==='registrado')h+='<div class="lote-ok">'+ico('check')+'Registrado'+(m.nReg>1?' ('+m.nReg+' movimientos)':'')+'</div>';
+    else h+='<div class="lote-ok gris">'+(m.estado==='reemplazado'?'Reemplazada por la propuesta de abajo':'Descartado')+'</div>';
+  }
+  return h+'</div>';
+}
+function pintarCoach(){
+  var el=$('chat');if(!el||!D)return;
+  var c=D.config,h='';
+  if(!c.ia)h+='<div class="card"><h2>Falta un paso</h2><div class="note" style="margin-top:0">El coach usa Gemini, la IA gratis de Google. Pon tu clave una sola vez y listo.</div><div style="margin-top:12px"><button class="btn sec full" data-acc="ajustes">'+ico('spark')+'Configurar Gemini</button></div></div>';
+  if(!CHAT.length){
+    var cta=c.cuentas[0]||'mi cuenta',tc=c.tarjetas[0]||'la tarjeta';
+    var sug=['Hoy almorcé 22 mil con '+cta+', compré unos tenis de 280 mil con '+tc+' a 3 cuotas y después le aboné 100 mil desde '+cta,'¿Cómo voy este mes?','¿Cuánto tengo que pagar de tarjetas y cuándo?'];
+    h+='<div class="coach-vacio"><p>Cuéntame todo lo que hiciste con tu plata, como se lo contarías a un amigo. Yo lo separo en gastos, ingresos, compras con tarjeta y pagos, y tú confirmas antes de que se guarde. También puedes preguntarme cómo vas.</p><div class="chips">'+
+      sug.map(function(s){return '<button type="button" data-acc="sug" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join('')+'</div></div>';
+  }
+  h+=CHAT.map(msgHtml).join('');
+  if(COACH_OCUPADO)h+='<div class="msg coach pensando" role="status"><i></i><i></i><i></i><span class="sr">El coach está pensando</span></div>';
+  el.innerHTML=h;
+  $('cbtn').disabled=COACH_OCUPADO;
+}
+function ctxCoach(){
+  var r=D.resumen,c=D.config;
+  return {hoy:c.hoy,
+    cuentas:r.cuentas.map(function(a){return {nombre:a.nombre,saldo:Math.round(a.saldo)}}),
+    tarjetas:c.tarjetas.map(function(n){var t=r.tarjetas.filter(function(x){return x.nombre===n})[0];
+      return t?{nombre:n,deuda:Math.round(t.deuda),cupo:t.cupo,disponible:Math.round(t.disponible),pagoDelMes:t.pago,fechaPago:t.proxPago,estado:t.estado}:{nombre:n}}),
+    catGasto:c.catGasto,catIngreso:c.catIngreso,catTarjeta:c.catTarjeta,
+    mes:{mes:r.mes,ingresos:r.ingresos,gastos:r.gastos,pagosTarjetas:r.pagosTC,leQueda:r.quedo,presupuestoTotal:r.presupuesto},
+    categorias:r.categorias.map(function(x){return {nombre:x.nombre,presupuesto:x.presupuesto,gastado:x.gastado}}),
+    recientes:D.recientes.slice(0,15).map(function(m){return {fecha:m.fecha,tipo:m.tipo,desc:m.desc,monto:m.monto,medio:m.medio,destino:m.destino||'',categoria:m.categoria||''}})};
+}
+function histCoach(){
+  return CHAT.slice(-8).map(function(m){
+    var t=m.texto;
+    if(m.movs)t+='\n[Propuesta '+(m.estado||'')+': '+m.movs.map(function(x){return x.desc+' '+fmt(x.monto)+' ('+movTxt(x)+', '+x.fecha+')'}).join('; ')+']';
+    return {rol:m.rol,texto:t};
+  });
+}
+function enviarCoach(t){
+  t=String(t||'').trim();if(!t||COACH_OCUPADO||!D)return;
+  if(!D.config.ia)return toast('Primero configura la clave de Gemini',true);
+  var hist=histCoach();
+  CHAT.push({rol:'yo',texto:t,t:Date.now()});COACH_OCUPADO=true;$('cq').value='';ajustarCq();guardarChat();pintarCoach();bajar();
+  function responder(m){COACH_OCUPADO=false;m.t=Date.now();CHAT.push(m);guardarChat();pintarCoach();bajar()}
+  api('asistente',[t,hist,ctxCoach()]).then(function(r){
+    if(!r||!r.ok)return responder({rol:'coach',error:true,reintento:t,texto:r&&r.motivo==='sin_clave'?'Falta la clave de Gemini. Configúrala en Más → Voz con inteligencia artificial.':r&&r.motivo==='clave inválida'?'La clave de Gemini no funcionó. Revísala en Más → Voz con inteligencia artificial.':'Gemini está ocupado ahora mismo. Intenta de nuevo en un momento.'});
+    var movs=(r.movimientos||[]).map(normMov).filter(function(x){return x.monto>0});
+    if(movs.length)CHAT.forEach(function(m){if(m.estado==='propuesto')m.estado='reemplazado'});
+    responder({rol:'coach',texto:r.respuesta||(movs.length?'Esto fue lo que entendí. Revisa y confirma.':'Listo.'),
+      movs:movs.length?movs:null,sel:movs.map(function(x){return !falta(x)}),estado:movs.length?'propuesto':null});
+  },function(e){responder({rol:'coach',error:true,reintento:t,texto:e&&e.red?'Sin conexión. El coach necesita internet; intenta cuando vuelva la señal.':(e&&e.message)||'Algo salió mal.'})});
+}
+function registrarLote(i){
+  var m=CHAT[i];if(!m||m.estado!=='propuesto')return;
+  var lista=m.movs.filter(function(x,k){return m.sel[k]&&!falta(x)});if(!lista.length)return;
+  if(PEND_BORRAR)PEND_BORRAR();
+  var ms=lista.map(function(x){return {clase:x.clase,fecha:x.fecha,monto:x.monto,desc:x.desc,categoria:x.categoria||'',medioTipo:x.medioTipo||'cuenta',
+    medio:x.medio,destino:x.destino||null,cuotas:x.cuotas||1,tipoTC:x.tipoTC||'Compra',notas:'Registrado con el coach',edit:null}});
+  var snap=clon(D),hecho=false;
+  ms.forEach(function(mm){var it=itemDe(mm);efecto(it,1);D.recientes.unshift(it)});ordenar();pintar();guardarCache(D);
+  m.estado='registrado';m.nReg=ms.length;guardarChat();pintarCoach();vibrar();
+  function fin(){if(hecho)return;hecho=true;PEND_BORRAR=null;clearTimeout(tm);ms.forEach(function(mm){recordar(mm.clase,mm.medio);encolar('guardar',[mm])})}
+  var tm=setTimeout(fin,5000);PEND_BORRAR=fin;
+  toast(ms.length>1?ms.length+' movimientos registrados':'Movimiento registrado',false,{txt:'Deshacer',fn:function(){if(hecho)return;hecho=true;clearTimeout(tm);PEND_BORRAR=null;
+    D=snap;m.estado='propuesto';guardarChat();pintar();guardarCache(D);toast('Listo, no se registró nada')}},5000);
+}
+function borrarChat(){
+  if(!CHAT.length)return;var antes=CHAT;CHAT=[];guardarChat();pintarCoach();
+  toast('Conversación borrada',false,{txt:'Deshacer',fn:function(){CHAT=antes;guardarChat();pintarCoach();bajar(true)}},5000);
+}
+function ajustarCq(){var q=$('cq');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,132)+'px'}
+$('cq').addEventListener('input',ajustarCq);
+$('cq').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();enviarCoach($('cq').value)}});
+$('chat').addEventListener('click',function(e){
+  var b=e.target.closest('[data-acc]');if(!b||b.disabled)return;var a=b.dataset.acc,i=+b.dataset.i,m=CHAT[i];
+  if(a==='sug')enviarCoach(b.dataset.s);
+  else if(a==='ajustes'){ir('mas');abrir('ajustes')}
+  else if(a==='chk'){m.sel[+b.dataset.k]=!m.sel[+b.dataset.k];guardarChat();pintarCoach()}
+  else if(a==='reg')registrarLote(i);
+  else if(a==='desc'){m.estado='descartado';guardarChat();pintarCoach()}
+  else if(a==='retry'){var t=m.reintento;CHAT.splice(i-1,2);guardarChat();enviarCoach(t)}
+});
+
+(function(){var c=leerCache();if(c&&claveGuardada()){D=c;pintar()}estadoSync();cargar(false);var v=new URLSearchParams(location.search).get('v');if(v==='registrar'||v==='voz'){limpiar();ir(v);if(v==='registrar')enfocarMonto()}else if(v==='coach')ir('coach')})();
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&D&&claveGuardada())cargar(false)});
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 </script>
